@@ -1,0 +1,30 @@
+# pdf2md default configuration
+# Override with --config <path> or individual CLI flags.
+
+# Heading detection
+heading:
+  # Font size multiplier vs median body font to qualify as heading
+  h1_ratio: 1.8        # >= this ratio → # Heading 1
+  h2_ratio: 1.4        # >= this ratio → ## Heading 2
+  bold_as_h3: true     # Bold text at block start → ### Heading 3
+
+# Header / footer removal
+header_footer:
+  enabled: true
+  # Fraction of pages a repeated line must appear on to be classified as header/footer
+  frequency_threshold: 0.6
+  # Number of top/bottom lines to inspect per page
+  lines_to_check: 3
+
+# Text cleaning
+cleaning:
+  dehyphenate: true              # Rejoin hyphenated words across line breaks
+  merge_paragraphs: true         # Join short lines into paragraphs
+  normalize_whitespace: true     # Collapse excessive blank lines / spaces
+  # Aggressiveness: 'light' (minimal changes), 'normal', 'aggressive'
+  level: "normal"
+
+# Page markers
+page_markers:
+  enabled: true
+  format: "<!-- page: {page} -->"

@@ -1,0 +1,655 @@
+20:22:35 ===============================================
+20:22:35 Starting Full PDF Reconstruction
+20:22:35 Input: output_reconstruct\PG MAGNETISM.md
+20:22:35 Output: output_reconstruct\PG MAGNETISM_Final.md
+20:22:35 Cache: output_reconstruct/PG MAGNETISM_cache.json
+20:22:35 ===============================================
+20:22:35 Loaded markdown: 867756 characters
+20:22:56 Using gemini provider with model gemini-2.5-flash
+20:22:56 [Page 16] Reconstructing equations (API call #1)
+20:22:56 AFC is enabled with max remote calls: 10.
+20:23:04 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:23:06 [Page 17] Reconstructing equations (API call #2)
+20:23:06 AFC is enabled with max remote calls: 10.
+20:23:25 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:23:27 [Page 18] Reconstructing equations (API call #3)
+20:23:27 AFC is enabled with max remote calls: 10.
+20:23:40 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:23:42 [Page 20] Reconstructing equations (API call #4)
+20:23:42 AFC is enabled with max remote calls: 10.
+20:23:55 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:23:57 [Page 21] Reconstructing equations (API call #5)
+20:23:57 AFC is enabled with max remote calls: 10.
+20:24:05 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:24:07 [Page 22] Reconstructing equations (API call #6)
+20:24:07 AFC is enabled with max remote calls: 10.
+20:24:18 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:24:21 [Page 23] Reconstructing equations (API call #7)
+20:24:21 AFC is enabled with max remote calls: 10.
+20:24:30 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:24:32 [Page 24] Reconstructing equations (API call #8)
+20:24:32 AFC is enabled with max remote calls: 10.
+20:24:52 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:24:54 [Page 26] Reconstructing equations (API call #9)
+20:24:54 AFC is enabled with max remote calls: 10.
+20:25:06 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:25:08 [Page 31] Reconstructing equations (API call #10)
+20:25:08 AFC is enabled with max remote calls: 10.
+20:25:23 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:25:25 [Page 33] Reconstructing equations (API call #11)
+20:25:25 AFC is enabled with max remote calls: 10.
+20:25:39 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:25:41 [Page 35] Reconstructing equations (API call #12)
+20:25:41 AFC is enabled with max remote calls: 10.
+20:25:50 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:25:52 [Page 36] Reconstructing equations (API call #13)
+20:25:52 AFC is enabled with max remote calls: 10.
+20:26:02 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:26:04 [Page 37] Reconstructing equations (API call #14)
+20:26:04 AFC is enabled with max remote calls: 10.
+20:27:00 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:27:02 [Page 38] Reconstructing equations (API call #15)
+20:27:02 AFC is enabled with max remote calls: 10.
+20:27:43 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:27:45 [Page 39] Reconstructing equations (API call #16)
+20:27:45 AFC is enabled with max remote calls: 10.
+20:27:58 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:28:00 [Page 40] Reconstructing equations (API call #17)
+20:28:00 AFC is enabled with max remote calls: 10.
+20:28:27 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:28:29 [Page 41] Reconstructing equations (API call #18)
+20:28:29 AFC is enabled with max remote calls: 10.
+20:29:28 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:29:30 [Page 42] Reconstructing equations (API call #19)
+20:29:30 AFC is enabled with max remote calls: 10.
+20:30:05 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:30:07 [Page 43] Reconstructing equations (API call #20)
+20:30:07 AFC is enabled with max remote calls: 10.
+20:30:29 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:30:31 [Page 44] Reconstructing equations (API call #21)
+20:30:31 AFC is enabled with max remote calls: 10.
+20:30:49 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:30:51 [Page 45] Reconstructing equations (API call #22)
+20:30:51 AFC is enabled with max remote calls: 10.
+20:31:26 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:31:28 [Page 46] Reconstructing equations (API call #23)
+20:31:28 AFC is enabled with max remote calls: 10.
+20:31:46 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:31:48 [Page 47] Reconstructing equations (API call #24)
+20:31:48 AFC is enabled with max remote calls: 10.
+20:32:15 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:32:17 [Page 49] Reconstructing equations (API call #25)
+20:32:17 AFC is enabled with max remote calls: 10.
+20:32:53 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:32:55 [Page 50] Reconstructing equations (API call #26)
+20:32:55 AFC is enabled with max remote calls: 10.
+20:33:20 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:33:22 [Page 52] Reconstructing equations (API call #27)
+20:33:22 AFC is enabled with max remote calls: 10.
+20:33:34 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:33:36 [Page 53] Reconstructing equations (API call #28)
+20:33:36 AFC is enabled with max remote calls: 10.
+20:33:49 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:33:51 [Page 54] Reconstructing equations (API call #29)
+20:33:51 AFC is enabled with max remote calls: 10.
+20:34:03 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:34:05 [Page 56] Reconstructing equations (API call #30)
+20:34:05 AFC is enabled with max remote calls: 10.
+20:34:34 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:34:36 [Page 57] Reconstructing equations (API call #31)
+20:34:36 AFC is enabled with max remote calls: 10.
+20:35:11 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:35:13 [Page 60] Reconstructing equations (API call #32)
+20:35:13 AFC is enabled with max remote calls: 10.
+20:35:51 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:35:53 [Page 61] Reconstructing equations (API call #33)
+20:35:53 AFC is enabled with max remote calls: 10.
+20:36:17 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:36:19 [Page 62] Reconstructing equations (API call #34)
+20:36:19 AFC is enabled with max remote calls: 10.
+20:36:43 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:36:45 [Page 64] Reconstructing equations (API call #35)
+20:36:45 AFC is enabled with max remote calls: 10.
+20:37:20 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:37:22 [Page 65] Reconstructing equations (API call #36)
+20:37:22 AFC is enabled with max remote calls: 10.
+20:37:57 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:37:59 [Page 67] Reconstructing equations (API call #37)
+20:37:59 AFC is enabled with max remote calls: 10.
+20:38:24 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:38:26 [Page 68] Reconstructing equations (API call #38)
+20:38:26 AFC is enabled with max remote calls: 10.
+20:39:07 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:39:09 [Page 70] Reconstructing equations (API call #39)
+20:39:09 AFC is enabled with max remote calls: 10.
+20:39:22 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:39:24 [Page 71] Reconstructing equations (API call #40)
+20:39:24 AFC is enabled with max remote calls: 10.
+20:40:03 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:40:05 [Page 75] Reconstructing equations (API call #41)
+20:40:05 AFC is enabled with max remote calls: 10.
+20:40:19 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:40:21 [Page 76] Reconstructing equations (API call #42)
+20:40:21 AFC is enabled with max remote calls: 10.
+20:40:59 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:41:01 [Page 77] Reconstructing equations (API call #43)
+20:41:01 AFC is enabled with max remote calls: 10.
+20:41:15 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:41:17 [Page 79] Reconstructing equations (API call #44)
+20:41:17 AFC is enabled with max remote calls: 10.
+20:41:32 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:41:34 [Page 81] Reconstructing equations (API call #45)
+20:41:34 AFC is enabled with max remote calls: 10.
+20:42:02 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:42:04 [Page 84] Reconstructing equations (API call #46)
+20:42:04 AFC is enabled with max remote calls: 10.
+20:42:36 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:42:38 [Page 85] Reconstructing equations (API call #47)
+20:42:38 AFC is enabled with max remote calls: 10.
+20:43:09 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:43:11 [Page 88] Reconstructing equations (API call #48)
+20:43:11 AFC is enabled with max remote calls: 10.
+20:43:44 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:43:46 [Page 90] Reconstructing equations (API call #49)
+20:43:46 AFC is enabled with max remote calls: 10.
+20:44:01 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:44:03 [Page 91] Reconstructing equations (API call #50)
+20:44:03 AFC is enabled with max remote calls: 10.
+20:44:16 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:44:18 [Page 92] Reconstructing equations (API call #51)
+20:44:18 AFC is enabled with max remote calls: 10.
+20:44:28 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:44:30 [Page 93] Reconstructing equations (API call #52)
+20:44:30 AFC is enabled with max remote calls: 10.
+20:45:12 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:45:14 [Page 94] Reconstructing equations (API call #53)
+20:45:14 AFC is enabled with max remote calls: 10.
+20:45:30 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:45:32 [Page 95] Reconstructing equations (API call #54)
+20:45:32 AFC is enabled with max remote calls: 10.
+20:46:04 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:46:06 [Page 96] Reconstructing equations (API call #55)
+20:46:06 AFC is enabled with max remote calls: 10.
+20:46:39 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:46:41 [Page 98] Reconstructing equations (API call #56)
+20:46:41 AFC is enabled with max remote calls: 10.
+20:47:01 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:47:03 [Page 101] Reconstructing equations (API call #57)
+20:47:03 AFC is enabled with max remote calls: 10.
+20:47:29 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:47:31 [Page 102] Reconstructing equations (API call #58)
+20:47:31 AFC is enabled with max remote calls: 10.
+20:47:52 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:47:54 [Page 103] Reconstructing equations (API call #59)
+20:47:54 AFC is enabled with max remote calls: 10.
+20:48:08 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:48:10 [Page 134] Reconstructing equations (API call #60)
+20:48:10 AFC is enabled with max remote calls: 10.
+20:48:23 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:48:25 [Page 138] Reconstructing equations (API call #61)
+20:48:25 AFC is enabled with max remote calls: 10.
+20:48:36 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:48:38 [Page 140] Reconstructing equations (API call #62)
+20:48:38 AFC is enabled with max remote calls: 10.
+20:48:52 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:48:54 [Page 141] Reconstructing equations (API call #63)
+20:48:54 AFC is enabled with max remote calls: 10.
+20:49:03 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:49:05 [Page 142] Reconstructing equations (API call #64)
+20:49:05 AFC is enabled with max remote calls: 10.
+20:49:16 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:49:18 [Page 143] Reconstructing equations (API call #65)
+20:49:18 AFC is enabled with max remote calls: 10.
+20:49:27 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:49:29 [Page 147] Reconstructing equations (API call #66)
+20:49:29 AFC is enabled with max remote calls: 10.
+20:50:00 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:50:02 [Page 148] Reconstructing equations (API call #67)
+20:50:02 AFC is enabled with max remote calls: 10.
+20:50:26 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:50:28 [Page 151] Reconstructing equations (API call #68)
+20:50:28 AFC is enabled with max remote calls: 10.
+20:50:40 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:50:42 [Page 152] Reconstructing equations (API call #69)
+20:50:42 AFC is enabled with max remote calls: 10.
+20:50:53 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:50:55 [Page 154] Reconstructing equations (API call #70)
+20:50:55 AFC is enabled with max remote calls: 10.
+20:51:11 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:51:13 [Page 155] Reconstructing equations (API call #71)
+20:51:13 AFC is enabled with max remote calls: 10.
+20:51:19 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:51:21 [Page 156] Reconstructing equations (API call #72)
+20:51:21 AFC is enabled with max remote calls: 10.
+20:51:31 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:51:33 [Page 162] Reconstructing equations (API call #73)
+20:51:33 AFC is enabled with max remote calls: 10.
+20:51:58 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:52:00 [Page 164] Reconstructing equations (API call #74)
+20:52:00 AFC is enabled with max remote calls: 10.
+20:52:12 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:52:14 [Page 166] Reconstructing equations (API call #75)
+20:52:14 AFC is enabled with max remote calls: 10.
+20:52:28 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:52:30 [Page 168] Reconstructing equations (API call #76)
+20:52:30 AFC is enabled with max remote calls: 10.
+20:53:05 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:53:07 [Page 170] Reconstructing equations (API call #77)
+20:53:07 AFC is enabled with max remote calls: 10.
+20:53:44 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:53:46 [Page 171] Reconstructing equations (API call #78)
+20:53:46 AFC is enabled with max remote calls: 10.
+20:54:16 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:54:18 [Page 173] Reconstructing equations (API call #79)
+20:54:18 AFC is enabled with max remote calls: 10.
+20:54:43 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:54:45 [Page 174] Reconstructing equations (API call #80)
+20:54:45 AFC is enabled with max remote calls: 10.
+20:55:09 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:55:11 [Page 175] Reconstructing equations (API call #81)
+20:55:11 AFC is enabled with max remote calls: 10.
+20:55:42 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:55:45 [Page 177] Reconstructing equations (API call #82)
+20:55:45 AFC is enabled with max remote calls: 10.
+20:55:58 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:56:00 [Page 182] Reconstructing equations (API call #83)
+20:56:00 AFC is enabled with max remote calls: 10.
+20:56:59 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:57:01 [Page 183] Reconstructing equations (API call #84)
+20:57:01 AFC is enabled with max remote calls: 10.
+20:57:20 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:57:22 [Page 184] Reconstructing equations (API call #85)
+20:57:22 AFC is enabled with max remote calls: 10.
+20:57:45 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:57:47 [Page 185] Reconstructing equations (API call #86)
+20:57:47 AFC is enabled with max remote calls: 10.
+20:58:14 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:58:16 [Page 186] Reconstructing equations (API call #87)
+20:58:16 AFC is enabled with max remote calls: 10.
+20:58:48 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:58:50 [Page 189] Reconstructing equations (API call #88)
+20:58:50 AFC is enabled with max remote calls: 10.
+20:59:16 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+20:59:18 [Page 192] Reconstructing equations (API call #89)
+20:59:18 AFC is enabled with max remote calls: 10.
+21:00:04 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:00:06 [Page 195] Reconstructing equations (API call #90)
+21:00:06 AFC is enabled with max remote calls: 10.
+21:00:23 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:00:25 [Page 198] Reconstructing equations (API call #91)
+21:00:25 AFC is enabled with max remote calls: 10.
+21:00:37 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:00:39 [Page 199] Reconstructing equations (API call #92)
+21:00:39 AFC is enabled with max remote calls: 10.
+21:01:01 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:01:03 [Page 200] Reconstructing equations (API call #93)
+21:01:03 AFC is enabled with max remote calls: 10.
+21:01:15 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:01:17 [Page 203] Reconstructing equations (API call #94)
+21:01:17 AFC is enabled with max remote calls: 10.
+21:01:37 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:01:39 [Page 205] Reconstructing equations (API call #95)
+21:01:39 AFC is enabled with max remote calls: 10.
+21:02:23 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:02:25 [Page 208] Reconstructing equations (API call #96)
+21:02:25 AFC is enabled with max remote calls: 10.
+21:02:48 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:02:50 [Page 209] Reconstructing equations (API call #97)
+21:02:50 AFC is enabled with max remote calls: 10.
+21:03:09 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:03:11 [Page 210] Reconstructing equations (API call #98)
+21:03:11 AFC is enabled with max remote calls: 10.
+21:03:30 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:03:33 [Page 211] Reconstructing equations (API call #99)
+21:03:33 AFC is enabled with max remote calls: 10.
+21:04:19 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:04:21 [Page 212] Reconstructing equations (API call #100)
+21:04:21 AFC is enabled with max remote calls: 10.
+21:05:04 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:05:06 [Page 216] Reconstructing equations (API call #101)
+21:05:06 AFC is enabled with max remote calls: 10.
+21:05:28 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:05:30 [Page 217] Reconstructing equations (API call #102)
+21:05:30 AFC is enabled with max remote calls: 10.
+21:05:49 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:05:51 [Page 218] Reconstructing equations (API call #103)
+21:05:51 AFC is enabled with max remote calls: 10.
+21:06:14 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:06:16 [Page 219] Reconstructing equations (API call #104)
+21:06:16 AFC is enabled with max remote calls: 10.
+21:07:16 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:07:18 [Page 220] Reconstructing equations (API call #105)
+21:07:18 AFC is enabled with max remote calls: 10.
+21:07:39 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:07:41 [Page 221] Reconstructing equations (API call #106)
+21:07:41 AFC is enabled with max remote calls: 10.
+21:08:18 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:08:20 [Page 222] Reconstructing equations (API call #107)
+21:08:20 AFC is enabled with max remote calls: 10.
+21:08:59 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:09:01 [Page 223] Reconstructing equations (API call #108)
+21:09:01 AFC is enabled with max remote calls: 10.
+21:09:14 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:09:16 [Page 224] Reconstructing equations (API call #109)
+21:09:16 AFC is enabled with max remote calls: 10.
+21:09:43 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:09:45 [Page 229] Reconstructing equations (API call #110)
+21:09:45 AFC is enabled with max remote calls: 10.
+21:10:05 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:10:07 [Page 230] Reconstructing equations (API call #111)
+21:10:07 AFC is enabled with max remote calls: 10.
+21:10:26 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:10:28 [Page 231] Reconstructing equations (API call #112)
+21:10:28 AFC is enabled with max remote calls: 10.
+21:10:49 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:10:51 [Page 235] Reconstructing equations (API call #113)
+21:10:51 AFC is enabled with max remote calls: 10.
+21:11:17 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:11:19 [Page 236] Reconstructing equations (API call #114)
+21:11:19 AFC is enabled with max remote calls: 10.
+21:11:33 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:11:35 [Page 263] Reconstructing equations (API call #115)
+21:11:35 AFC is enabled with max remote calls: 10.
+21:12:00 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:12:02 [Page 268] Reconstructing equations (API call #116)
+21:12:02 AFC is enabled with max remote calls: 10.
+21:12:59 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:13:01 [Page 275] Reconstructing equations (API call #117)
+21:13:01 AFC is enabled with max remote calls: 10.
+21:13:27 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:13:29 [Page 276] Reconstructing equations (API call #118)
+21:13:29 AFC is enabled with max remote calls: 10.
+21:14:04 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:14:06 [Page 277] Reconstructing equations (API call #119)
+21:14:06 AFC is enabled with max remote calls: 10.
+21:14:33 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:14:35 [Page 278] Reconstructing equations (API call #120)
+21:14:35 AFC is enabled with max remote calls: 10.
+21:15:01 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:15:03 [Page 279] Reconstructing equations (API call #121)
+21:15:03 AFC is enabled with max remote calls: 10.
+21:15:30 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:15:32 [Page 280] Reconstructing equations (API call #122)
+21:15:32 AFC is enabled with max remote calls: 10.
+21:15:53 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:15:55 [Page 281] Reconstructing equations (API call #123)
+21:15:55 AFC is enabled with max remote calls: 10.
+21:16:58 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:17:00 [Page 282] Reconstructing equations (API call #124)
+21:17:00 AFC is enabled with max remote calls: 10.
+21:17:37 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:17:39 [Page 284] Reconstructing equations (API call #125)
+21:17:39 AFC is enabled with max remote calls: 10.
+21:18:12 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:18:14 [Page 287] Reconstructing equations (API call #126)
+21:18:14 AFC is enabled with max remote calls: 10.
+21:18:48 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:18:50 [Page 291] Reconstructing equations (API call #127)
+21:18:50 AFC is enabled with max remote calls: 10.
+21:19:09 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:19:11 [Page 294] Reconstructing equations (API call #128)
+21:19:11 AFC is enabled with max remote calls: 10.
+21:19:47 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:19:49 [Page 295] Reconstructing equations (API call #129)
+21:19:49 AFC is enabled with max remote calls: 10.
+21:20:40 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:20:42 [Page 298] Reconstructing equations (API call #130)
+21:20:42 AFC is enabled with max remote calls: 10.
+21:21:43 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:21:45 [Page 301] Reconstructing equations (API call #131)
+21:21:45 AFC is enabled with max remote calls: 10.
+21:22:17 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:22:19 [Page 302] Reconstructing equations (API call #132)
+21:22:19 AFC is enabled with max remote calls: 10.
+21:22:51 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:22:53 [Page 303] Reconstructing equations (API call #133)
+21:22:53 AFC is enabled with max remote calls: 10.
+21:23:26 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:23:28 [Page 304] Reconstructing equations (API call #134)
+21:23:28 AFC is enabled with max remote calls: 10.
+21:24:13 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+21:24:15 [Page 305] Reconstructing equations (API call #135)
+21:24:15 AFC is enabled with max remote calls: 10.
+22:43:56 ===============================================
+22:43:56 Starting Full PDF Reconstruction
+22:43:56 Input: output_reconstruct\PG MAGNETISM.md
+22:43:56 Output: output_reconstruct\PG MAGNETISM_Final.md
+22:43:56 Cache: output_reconstruct/PG MAGNETISM_cache.json
+22:43:56 ===============================================
+22:43:56 Loaded markdown: 867756 characters
+22:43:56 Loaded 134 cached pages from output_reconstruct/PG MAGNETISM_cache.json
+22:43:58 Using gemini provider with model gemini-2.5-flash
+22:43:58 [Page 16] Using cached reconstruction
+22:43:58 [Page 17] Using cached reconstruction
+22:43:58 [Page 18] Using cached reconstruction
+22:43:58 [Page 20] Using cached reconstruction
+22:43:58 [Page 21] Using cached reconstruction
+22:43:58 [Page 22] Using cached reconstruction
+22:43:58 [Page 23] Using cached reconstruction
+22:43:58 [Page 24] Using cached reconstruction
+22:43:58 [Page 26] Using cached reconstruction
+22:43:58 [Page 31] Using cached reconstruction
+22:43:58 [Page 33] Using cached reconstruction
+22:43:58 [Page 35] Using cached reconstruction
+22:43:58 [Page 36] Using cached reconstruction
+22:43:58 [Page 37] Using cached reconstruction
+22:43:58 [Page 38] Using cached reconstruction
+22:43:58 [Page 39] Using cached reconstruction
+22:43:58 [Page 40] Using cached reconstruction
+22:43:58 [Page 41] Using cached reconstruction
+22:43:58 [Page 42] Using cached reconstruction
+22:43:58 [Page 43] Using cached reconstruction
+22:43:58 [Page 44] Using cached reconstruction
+22:43:58 [Page 45] Using cached reconstruction
+22:43:58 [Page 46] Using cached reconstruction
+22:43:58 [Page 47] Using cached reconstruction
+22:43:58 [Page 49] Using cached reconstruction
+22:43:58 [Page 50] Using cached reconstruction
+22:43:58 [Page 52] Using cached reconstruction
+22:43:58 [Page 53] Using cached reconstruction
+22:43:58 [Page 54] Using cached reconstruction
+22:43:58 [Page 56] Using cached reconstruction
+22:43:58 [Page 57] Using cached reconstruction
+22:43:58 [Page 60] Using cached reconstruction
+22:43:58 [Page 61] Using cached reconstruction
+22:43:58 [Page 62] Using cached reconstruction
+22:43:58 [Page 64] Using cached reconstruction
+22:43:58 [Page 65] Using cached reconstruction
+22:43:58 [Page 67] Using cached reconstruction
+22:43:58 [Page 68] Using cached reconstruction
+22:43:58 [Page 70] Using cached reconstruction
+22:43:58 [Page 71] Using cached reconstruction
+22:43:58 [Page 75] Using cached reconstruction
+22:43:58 [Page 76] Using cached reconstruction
+22:43:58 [Page 77] Using cached reconstruction
+22:43:58 [Page 79] Using cached reconstruction
+22:43:58 [Page 81] Using cached reconstruction
+22:43:58 [Page 84] Using cached reconstruction
+22:43:58 [Page 85] Using cached reconstruction
+22:43:58 [Page 88] Using cached reconstruction
+22:43:58 [Page 90] Using cached reconstruction
+22:43:58 [Page 91] Using cached reconstruction
+22:43:58 [Page 92] Using cached reconstruction
+22:43:58 [Page 93] Using cached reconstruction
+22:43:58 [Page 94] Using cached reconstruction
+22:43:58 [Page 95] Using cached reconstruction
+22:43:58 [Page 96] Using cached reconstruction
+22:43:58 [Page 98] Using cached reconstruction
+22:43:58 [Page 101] Using cached reconstruction
+22:43:58 [Page 102] Using cached reconstruction
+22:43:58 [Page 103] Using cached reconstruction
+22:43:58 [Page 134] Using cached reconstruction
+22:43:58 [Page 138] Using cached reconstruction
+22:43:58 [Page 140] Using cached reconstruction
+22:43:58 [Page 141] Using cached reconstruction
+22:43:58 [Page 142] Using cached reconstruction
+22:43:58 [Page 143] Using cached reconstruction
+22:43:58 [Page 147] Using cached reconstruction
+22:43:58 [Page 148] Using cached reconstruction
+22:43:58 [Page 151] Using cached reconstruction
+22:43:58 [Page 152] Using cached reconstruction
+22:43:58 [Page 154] Using cached reconstruction
+22:43:58 [Page 155] Using cached reconstruction
+22:43:58 [Page 156] Using cached reconstruction
+22:43:58 [Page 162] Using cached reconstruction
+22:43:58 [Page 164] Using cached reconstruction
+22:43:58 [Page 166] Using cached reconstruction
+22:43:58 [Page 168] Using cached reconstruction
+22:43:58 [Page 170] Using cached reconstruction
+22:43:58 [Page 171] Using cached reconstruction
+22:43:58 [Page 173] Using cached reconstruction
+22:43:58 [Page 174] Using cached reconstruction
+22:43:58 [Page 175] Using cached reconstruction
+22:43:58 [Page 177] Using cached reconstruction
+22:43:58 [Page 182] Using cached reconstruction
+22:43:58 [Page 183] Using cached reconstruction
+22:43:58 [Page 184] Using cached reconstruction
+22:43:58 [Page 185] Using cached reconstruction
+22:43:58 [Page 186] Using cached reconstruction
+22:43:58 [Page 189] Using cached reconstruction
+22:43:58 [Page 192] Using cached reconstruction
+22:43:58 [Page 195] Using cached reconstruction
+22:43:58 [Page 198] Using cached reconstruction
+22:43:58 [Page 199] Using cached reconstruction
+22:43:58 [Page 200] Using cached reconstruction
+22:43:58 [Page 203] Using cached reconstruction
+22:43:58 [Page 205] Using cached reconstruction
+22:43:58 [Page 208] Using cached reconstruction
+22:43:58 [Page 209] Using cached reconstruction
+22:43:58 [Page 210] Using cached reconstruction
+22:43:58 [Page 211] Using cached reconstruction
+22:43:58 [Page 212] Using cached reconstruction
+22:43:58 [Page 216] Using cached reconstruction
+22:43:58 [Page 217] Using cached reconstruction
+22:43:58 [Page 218] Using cached reconstruction
+22:43:58 [Page 219] Using cached reconstruction
+22:43:58 [Page 220] Using cached reconstruction
+22:43:58 [Page 221] Using cached reconstruction
+22:43:58 [Page 222] Using cached reconstruction
+22:43:58 [Page 223] Using cached reconstruction
+22:43:58 [Page 224] Using cached reconstruction
+22:43:58 [Page 229] Using cached reconstruction
+22:43:58 [Page 230] Using cached reconstruction
+22:43:58 [Page 231] Using cached reconstruction
+22:43:58 [Page 235] Using cached reconstruction
+22:43:58 [Page 236] Using cached reconstruction
+22:43:58 [Page 263] Using cached reconstruction
+22:43:58 [Page 268] Using cached reconstruction
+22:43:58 [Page 275] Using cached reconstruction
+22:43:58 [Page 276] Using cached reconstruction
+22:43:58 [Page 277] Using cached reconstruction
+22:43:58 [Page 278] Using cached reconstruction
+22:43:58 [Page 279] Using cached reconstruction
+22:43:58 [Page 280] Using cached reconstruction
+22:43:58 [Page 281] Using cached reconstruction
+22:43:58 [Page 282] Using cached reconstruction
+22:43:58 [Page 284] Using cached reconstruction
+22:43:58 [Page 287] Using cached reconstruction
+22:43:58 [Page 291] Using cached reconstruction
+22:43:58 [Page 294] Using cached reconstruction
+22:43:58 [Page 295] Using cached reconstruction
+22:43:58 [Page 298] Using cached reconstruction
+22:43:58 [Page 301] Using cached reconstruction
+22:43:58 [Page 302] Using cached reconstruction
+22:43:58 [Page 303] Using cached reconstruction
+22:43:58 [Page 304] Using cached reconstruction
+22:43:58 [Page 305] Reconstructing equations (API call #1)
+22:43:58 AFC is enabled with max remote calls: 10.
+22:45:01 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:45:03 [Page 306] Reconstructing equations (API call #2)
+22:45:03 AFC is enabled with max remote calls: 10.
+22:46:03 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:46:05 [Page 307] Reconstructing equations (API call #3)
+22:46:05 AFC is enabled with max remote calls: 10.
+22:47:07 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:47:09 [Page 310] Reconstructing equations (API call #4)
+22:47:09 AFC is enabled with max remote calls: 10.
+22:47:53 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:47:55 [Page 311] Reconstructing equations (API call #5)
+22:47:55 AFC is enabled with max remote calls: 10.
+22:48:31 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:48:33 [Page 313] Reconstructing equations (API call #6)
+22:48:33 AFC is enabled with max remote calls: 10.
+22:49:04 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:49:06 [Page 322] Reconstructing equations (API call #7)
+22:49:06 AFC is enabled with max remote calls: 10.
+22:49:38 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:49:40 [Page 344] Reconstructing equations (API call #8)
+22:49:40 AFC is enabled with max remote calls: 10.
+22:50:10 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 200 OK"
+22:50:12 Reconstruction complete: 142/352 pages had equations, 8 API calls made
+22:50:12 FINISHED! Wrote final reconstructed markdown to: output_reconstruct\PG MAGNETISM_Final.md
+01:28:42 API error: Server disconnected without sending a response. — keeping original text
+01:28:45 [Page 306] Reconstructing equations (API call #136)
+01:28:45 AFC is enabled with max remote calls: 10.
+01:28:45 API error: [Errno 11001] getaddrinfo failed — keeping original text
+06:13:22 [Page 307] Reconstructing equations (API call #137)
+06:13:22 AFC is enabled with max remote calls: 10.
+06:13:22 API error: [Errno 11001] getaddrinfo failed — keeping original text
+06:13:25 [Page 310] Reconstructing equations (API call #138)
+06:13:25 AFC is enabled with max remote calls: 10.
+06:13:26 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+06:13:26 Rate limited, waiting 30s before retry 1/3...
+09:34:35 AFC is enabled with max remote calls: 10.
+09:34:36 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:34:36 Rate limited, waiting 60s before retry 2/3...
+09:35:36 AFC is enabled with max remote calls: 10.
+09:35:37 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:35:37 Rate limited, waiting 120s before retry 3/3...
+09:37:37 AFC is enabled with max remote calls: 10.
+09:37:38 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:37:38 Rate limited after 3 retries — keeping original
+09:37:40 [Page 311] Reconstructing equations (API call #139)
+09:37:40 AFC is enabled with max remote calls: 10.
+09:37:40 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:37:40 Rate limited, waiting 30s before retry 1/3...
+09:38:10 AFC is enabled with max remote calls: 10.
+09:38:10 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:38:10 Rate limited, waiting 60s before retry 2/3...
+09:39:10 AFC is enabled with max remote calls: 10.
+09:39:11 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:39:11 Rate limited, waiting 120s before retry 3/3...
+09:41:11 AFC is enabled with max remote calls: 10.
+09:41:11 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:41:11 Rate limited after 3 retries — keeping original
+09:41:13 [Page 313] Reconstructing equations (API call #140)
+09:41:13 AFC is enabled with max remote calls: 10.
+09:41:14 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:41:14 Rate limited, waiting 30s before retry 1/3...
+09:41:44 AFC is enabled with max remote calls: 10.
+09:41:44 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:41:44 Rate limited, waiting 60s before retry 2/3...
+09:42:44 AFC is enabled with max remote calls: 10.
+09:42:45 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:42:45 Rate limited, waiting 120s before retry 3/3...
+09:44:45 AFC is enabled with max remote calls: 10.
+09:44:45 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:44:45 Rate limited after 3 retries — keeping original
+09:44:47 [Page 322] Reconstructing equations (API call #141)
+09:44:47 AFC is enabled with max remote calls: 10.
+09:44:47 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:44:47 Rate limited, waiting 30s before retry 1/3...
+09:45:17 AFC is enabled with max remote calls: 10.
+09:45:17 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:45:17 Rate limited, waiting 60s before retry 2/3...
+09:46:17 AFC is enabled with max remote calls: 10.
+09:46:18 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:46:18 Rate limited, waiting 120s before retry 3/3...
+09:48:18 AFC is enabled with max remote calls: 10.
+09:48:18 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:48:18 Rate limited after 3 retries — keeping original
+09:48:20 [Page 344] Reconstructing equations (API call #142)
+09:48:20 AFC is enabled with max remote calls: 10.
+09:48:20 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:48:20 Rate limited, waiting 30s before retry 1/3...
+09:48:50 AFC is enabled with max remote calls: 10.
+09:48:51 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:48:51 Rate limited, waiting 60s before retry 2/3...
+09:49:51 AFC is enabled with max remote calls: 10.
+09:49:51 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:49:51 Rate limited, waiting 120s before retry 3/3...
+09:51:51 AFC is enabled with max remote calls: 10.
+09:51:52 HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 429 Too Many Requests"
+09:51:52 Rate limited after 3 retries — keeping original
+09:51:54 Reconstruction complete: 142/352 pages had equations, 142 API calls made
+09:51:54 FINISHED! Wrote final reconstructed markdown to: output_reconstruct\PG MAGNETISM_Final.md
