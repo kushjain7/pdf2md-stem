@@ -28,3 +28,30 @@ cleaning:
 page_markers:
   enabled: true
   format: "<!-- page: {page} -->"
+
+# Equation reconstruction (when using --reconstruct)
+# When true, every page is sent to the LLM for LaTeX reconstruction (slower; use for math-heavy books).
+# When false, only pages that appear to contain math are reconstructed (faster; heuristic may miss some).
+reconstruct_all_pages: false
+
+# OCR for scanned PDFs (no or minimal text layer)
+ocr:
+  # If average chars per page is below this, treat as scanned and re-extract with OCR
+  auto_detect_threshold: 100
+  dpi: 200
+  lang: "eng"
+  # Optional: full path to tesseract.exe (Windows often needs this)
+  tesseract_cmd: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  # Post-processing: remove watermarks and fix common OCR math errors
+  cleanup:
+    enabled: true
+    # Lines matching these regexes (case-insensitive) are removed
+    strip_lines:
+      - "downloaded\\s+from\\s+jeemain\\.guru"
+      - "downloaded\\s+from\\s+jeemainguru"
+      - "^\\s*cengage\\s*$"
+    # Remove blocks of 5+ consecutive lines that are only "51." "52." etc. (sidebar artifacts)
+    strip_standalone_number_blocks: true
+    standalone_block_min: 5
+    # Apply common OCR→math substitutions (x*→x², x?→x², ¥→√, @→×, etc.); set to [] to disable
+    apply_math_substitutions: true

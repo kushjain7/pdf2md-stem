@@ -19,7 +19,7 @@ logging.basicConfig(
     ]
 )
 
-GEMINI_KEY = 'AIzaSyBhqhsFx3Lb5cwpNEwMiEzoHUi12FjHXxU'
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 md_path = Path('output_electronics/PG ELECTRONICS.md')
 out_path = Path('output_electronics/PG ELECTRONICS_Final.md')
 cache_path = 'output_electronics/PG ELECTRONICS_cache.json'

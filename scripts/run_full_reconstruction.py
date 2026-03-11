@@ -19,7 +19,7 @@ logging.basicConfig(
     ]
 )
 
-GEMINI_KEY = 'AIzaSyBP4uHMkOznXoWWt8T5mveMRXWXfc8FuXc'
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 md_path = Path('output_reconstruct/PG MAGNETISM.md')
 out_path = Path('output_reconstruct/PG MAGNETISM_Final.md')
 cache_path = 'output_reconstruct/PG MAGNETISM_cache.json'

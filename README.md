@@ -6,9 +6,10 @@ A robust, local Python pipeline designed to extract text from heavy Physics/Math
 
 ## How it Works
 
-The pipeline works in two layers to keep things fast and accurate:
-1. **Layer 1 (Instant):** Extracts text instantly using PyMuPDF, detects garbled physics equations using regex heuristics, and injects `<!-- EQUATION ... -->` markers into the document.
-2. **Layer 2 (AI AI):** Passes those exact equation markers + surrounding context to an LLM (Ollama or Cloud API) to output exact `$$ LaTeX $$`.
+The pipeline works in three stages:
+1. **Extract:** For digital PDFs, text is extracted with PyMuPDF. For **scanned PDFs** (no or minimal text layer), the tool auto-detects low text and re-runs extraction using **Tesseract OCR** so you get one seamless flow.
+2. **Clean & format:** Headers/footers are removed, text is cleaned, and Markdown headings are detected from font size.
+3. **Reconstruct (optional):** Garbled equations are sent to an LLM (Ollama or Cloud API) to output correct LaTeX.
 
 ---
 
@@ -56,6 +57,34 @@ pdf2md -i "book.pdf" -o "output/" --reconstruct
 
 ---
 
+## 📄 OCR for Scanned PDFs
+
+For **scanned** or image-based PDFs (e.g. textbook scans), the pipeline automatically detects when there is very little extractable text and re-runs extraction using **Tesseract OCR**. No extra flags needed.
+
+**Requirements:** Install [Tesseract](https://github.com/tesseract-ocr/tesseract) on your system and ensure `pytesseract` and `Pillow` are installed (`pip install pytesseract Pillow`).
+
+- **Windows:** Download the installer from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki). If Tesseract is not on PATH, set the path in config:
+  ```yaml
+  # config.yaml or config.default.yaml
+  ocr:
+    tesseract_cmd: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  ```
+- **macOS:** `brew install tesseract`
+- **Linux:** `sudo apt install tesseract-ocr` (or equivalent)
+
+```bash
+# Auto-detect scanned PDF and use OCR (default)
+pdf2md -i "scanned_book.pdf" -o output/
+
+# Force OCR even if some text is present
+pdf2md -i "scanned_book.pdf" -o output/ --ocr
+
+# Test on first 5 pages only
+pdf2md -i "scanned_book.pdf" -o output/ --max-pages 5
+```
+
+---
+
 ## Advanced Options
 
 ```bash
@@ -66,5 +95,49 @@ pdf2md --input book.pdf --output output/
 pdf2md -i book.pdf -o output/ --reconstruct --api-key YOUR_KEY_HERE
 ```
 
-### Caching and Resuming
-The `--reconstruct` flag automatically saves its progress after every single page using a JSON cache file. If you stop the script or your computer dies, just run the exact same command again—it will instantly load the cached pages and resume right where it left off!
+### Caching and Resuming (run at scale safely)
+
+The pipeline supports **two caches** so you can run large books (500+ pages) and **resume** if anything breaks.
+
+1. **OCR cache** (scanned PDFs): Per-page OCR results are saved under `{output_dir}/.ocr_cache/{pdf_stem}_{pdf_size}/` as `page_0001.json`, `page_0002.json`, etc. If the run stops during OCR, re-run the **same command** (same PDF, same output dir); already-OCR’d pages are loaded from cache and only missing pages are processed.
+2. **Reconstruction cache** (equation LLM): When using `--reconstruct`, each reconstructed page is written to `{output_dir}/{stem}_eq_cache.json` after every page. If the run stops during reconstruction, re-run the same command; cached pages are skipped and only remaining pages are sent to the API.
+
+**Resume:** Just run the same command again (same `-i`, `-o`, and flags). No extra `--resume` flag needed.
+
+**Example (full book, autonomous):**
+```bash
+# Full conversion with OCR + equation reconstruction (set GEMINI_API_KEY in env or use --api-key)
+pdf2md -i "Cengage Algebra G. Tewani.pdf" -o "output_algebra/" --reconstruct
+```
+If it stops at page 300 (OCR) or at page 450 (reconstruction), run the same line again to continue.
+
+### Time per page (typical)
+
+| Phase        | Typical time per page |
+|-------------|------------------------|
+| OCR (Tesseract, 200 DPI) | ~2–4 s/page |
+| Reconstruction (Gemini API) | ~8–12 s/page (only pages with equations) |
+
+Total for a 700-page scanned book with equations: roughly 30–60 min OCR + 60–90 min reconstruction (depending on how many pages have equations and API latency). Logs show `~Xs/page (extract)` and `~Xs/page (reconstruct)` after each run.
+
+### One-command scale run
+
+Run a full book autonomously (e.g. 689 pages). Re-run the same command to resume after any failure.
+
+```bash
+# Set API key once (or use --api-key)
+export GEMINI_API_KEY=your_key_here
+
+# Full conversion: OCR + cleanup + equation reconstruction
+pdf2md -i "Cengage Algebra G. Tewani.pdf" -o "output_algebra/" --reconstruct
+
+# Optional: log to file (e.g. for background run)
+pdf2md -i "book.pdf" -o "output/" --reconstruct --log-file conversion.log
+```
+
+Or use the helper script (same behaviour, wraps the CLI):
+
+```bash
+python scripts/run_scale_conversion.py "path/to/book.pdf" "path/to/output_dir"
+python scripts/run_scale_conversion.py "path/to/book.pdf" "path/to/output_dir" --log conversion.log
+```

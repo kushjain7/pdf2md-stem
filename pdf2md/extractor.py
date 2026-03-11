@@ -207,17 +207,45 @@ def extract_page(doc: fitz.Document, page_index: int) -> RawPage:
     return raw
 
 
-def iter_pages(pdf_path: str) -> Generator[RawPage, None, None]:
+def raw_page_from_plain_text(
+    page_num: int,
+    text: str,
+    width: float = 0.0,
+    height: float = 0.0,
+) -> RawPage:
+    """Build a RawPage from plain text (e.g. OCR output). One block, one span, no font metadata."""
+    span = TextSpan(
+        text=text or "",
+        font_size=12.0,
+        is_bold=False,
+        is_italic=False,
+        bbox=(0, 0, 0, 0),
+    )
+    line = TextLine(spans=[span], bbox=(0, 0, 0, 0))
+    block = TextBlock(lines=[line], bbox=(0, 0, 0, 0))
+    return RawPage(page_num=page_num, blocks=[block], width=width, height=height)
+
+
+def iter_pages(
+    pdf_path: str,
+    *,
+    page_indices: list[int] | None = None,
+) -> Generator[RawPage, None, None]:
     """Generator that yields one RawPage per page, streaming through the PDF.
 
+    If page_indices is given (0-based), only those pages are yielded.
     If a single page fails, a warning is logged and an empty RawPage is yielded
     so downstream stages can insert a failure marker.
     """
     doc = fitz.open(pdf_path)
     try:
         total = doc.page_count
-        logger.info("Opened '%s' — %d pages", pdf_path, total)
-        for i in range(total):
+        indices = page_indices if page_indices is not None else list(range(total))
+        logger.info("Opened '%s' — %d pages%s", pdf_path, total, f" (processing {len(indices)} selected)" if page_indices is not None else "")
+        for i in indices:
+            if i < 0 or i >= total:
+                logger.warning("Page index %d out of range [0, %d), skipping", i, total)
+                continue
             try:
                 yield extract_page(doc, i)
             except Exception as exc:

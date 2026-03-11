@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import logging
+import random
 import sys
 import time
 from pathlib import Path
@@ -100,24 +101,92 @@ def _discover_pdfs(input_path: Path) -> list[Path]:
 # Core conversion
 # ---------------------------------------------------------------------------
 
-def _convert_single(pdf_path: Path, output_dir: Path, config: dict) -> bool:
+def _convert_single(
+    pdf_path: Path,
+    output_dir: Path,
+    config: dict,
+    *,
+    force_ocr: bool = False,
+) -> bool:
     """Convert a single PDF to Markdown. Returns True on success."""
     t0 = time.time()
     logger.info("━" * 60)
     logger.info("Processing: %s", pdf_path.name)
     logger.info("━" * 60)
 
+    ocr_cfg = config.get("ocr", {})
+    ocr_threshold = ocr_cfg.get("auto_detect_threshold", 100)
+    ocr_dpi = ocr_cfg.get("dpi", 200)
+    ocr_lang = ocr_cfg.get("lang", "eng")
+    ocr_tesseract_cmd = ocr_cfg.get("tesseract_cmd")
+    from pdf2md.ocr import _build_ocr_cleanup_config
+    ocr_cleanup_config = _build_ocr_cleanup_config(ocr_cfg.get("cleanup"))
+
+    # Optional: pick random page indices (for testing)
+    page_indices: list[int] | None = None
+    random_pages = config.get("random_pages")
+    if random_pages is not None and random_pages > 0:
+        import fitz
+        doc = fitz.open(str(pdf_path))
+        try:
+            total = doc.page_count
+            n = min(random_pages, total)
+            page_indices = sorted(random.sample(range(total), n))
+            logger.info("Random pages: %d of %d — indices (1-based): %s", n, total, [i + 1 for i in page_indices])
+        finally:
+            doc.close()
+
+    # OCR cache dir for resume: same output dir + PDF identity (stem + size)
+    ocr_cache_dir = output_dir / ".ocr_cache" / f"{pdf_path.stem}_{pdf_path.stat().st_size}"
+
     try:
-        # ── Step 1: Extract ──
-        logger.info("Step 1/3: Extracting text …")
-        pages: list[RawPage] = list(iter_pages(str(pdf_path)))
+        # ── Step 1: Extract (text or OCR) ──
+        t_extract_start = time.time()
+        if force_ocr:
+            from pdf2md.ocr import is_ocr_available, iter_pages_ocr
+            if not is_ocr_available(ocr_tesseract_cmd):
+                logger.error(
+                    "OCR requested but not available. Install pytesseract and Pillow, "
+                    "and install Tesseract from https://github.com/tesseract-ocr/tesseract. "
+                    "On Windows, set ocr.tesseract_cmd in config to the path of tesseract.exe."
+                )
+                return False
+            logger.info("Step 1/3: Extracting text via OCR (scanned PDF) …")
+            max_pages_cfg = None if page_indices is not None else config.get("max_pages")
+            pages = list(iter_pages_ocr(str(pdf_path), dpi=ocr_dpi, lang=ocr_lang, tesseract_cmd=ocr_tesseract_cmd, max_pages=max_pages_cfg, page_indices=page_indices, ocr_cleanup_config=ocr_cleanup_config, ocr_cache_dir=ocr_cache_dir))
+        else:
+            logger.info("Step 1/3: Extracting text …")
+            pages = list(iter_pages(str(pdf_path), page_indices=page_indices))
 
         if not pages:
             logger.warning("No pages extracted from '%s'", pdf_path.name)
             return False
 
         total_chars = sum(p.char_count for p in pages)
-        logger.info("Extracted %d pages, %d total characters", len(pages), total_chars)
+        avg_chars_per_page = total_chars / len(pages) if pages else 0
+        logger.info("Extracted %d pages, %d total characters (avg %.0f/page)", len(pages), total_chars, avg_chars_per_page)
+
+        # Auto-detect scanned PDF: very low text per page → re-extract with OCR
+        if not force_ocr and avg_chars_per_page < ocr_threshold:
+            from pdf2md.ocr import is_ocr_available, iter_pages_ocr
+            if is_ocr_available(ocr_tesseract_cmd):
+                logger.info("Detected scanned PDF (avg %.0f chars/page < %d). Re-extracting with OCR …", avg_chars_per_page, ocr_threshold)
+                max_pages_cfg = None if page_indices is not None else config.get("max_pages")
+                pages = list(iter_pages_ocr(str(pdf_path), dpi=ocr_dpi, lang=ocr_lang, tesseract_cmd=ocr_tesseract_cmd, max_pages=max_pages_cfg, page_indices=page_indices, ocr_cleanup_config=ocr_cleanup_config, ocr_cache_dir=ocr_cache_dir))
+                total_chars = sum(p.char_count for p in pages)
+                logger.info("OCR extracted %d total characters", total_chars)
+            else:
+                logger.warning(
+                    "PDF appears to be scanned (low text) but OCR is not available. "
+                    "Install pytesseract and Tesseract, or use --ocr after installing."
+                )
+
+        # Optional: limit to first N pages (only when not using random_pages)
+        if page_indices is None:
+            max_pages = config.get("max_pages")
+            if max_pages is not None and max_pages > 0:
+                pages = pages[: max_pages]
+                logger.info("Limited to first %d pages", len(pages))
 
         # ── Step 2: Clean ──
         logger.info("Step 2/3: Cleaning text …")
@@ -152,11 +221,14 @@ def _convert_single(pdf_path: Path, output_dir: Path, config: dict) -> bool:
         out_file = output_dir / (pdf_path.stem + ".md")
         out_file.write_text(markdown, encoding="utf-8")
 
+        t_extract_elapsed = time.time() - t_extract_start
+        n_pages = len(pages)
         elapsed = time.time() - t0
         md_size_kb = len(markdown.encode("utf-8")) / 1024
+        avg_per_page = t_extract_elapsed / n_pages if n_pages else 0
         logger.info(
-            "✓ %s → %s  |  %d pages  |  %.1f KB  |  %.1fs",
-            pdf_path.name, out_file.name, len(pages), md_size_kb, elapsed,
+            "✓ %s → %s  |  %d pages  |  %.1f KB  |  %.1fs total  |  ~%.1fs/page (extract)",
+            pdf_path.name, out_file.name, n_pages, md_size_kb, elapsed, avg_per_page,
         )
         return True
 
@@ -225,9 +297,27 @@ def _convert_with_marker(pdf_path: Path, output_dir: Path, config: dict) -> bool
     "--cache-file", default=None,
     help="Path to JSON file to cache intermediate reconstructed pages.",
 )
+@click.option(
+    "--ocr", is_flag=True, default=False,
+    help="Force OCR extraction for scanned PDFs (otherwise auto-detected when text is sparse).",
+)
+@click.option(
+    "--max-pages", type=int, default=None,
+    help="Limit conversion to the first N pages (useful for testing).",
+)
+@click.option(
+    "--random-pages", type=int, default=None,
+    help="Convert N randomly selected pages (useful for testing).",
+)
+@click.option(
+    "--reconstruct-all-pages", is_flag=True, default=False,
+    help="Send every page to the LLM for equation reconstruction (slower; use for math-heavy books).",
+)
 def main(input_path: str, output_dir: str, config_path: str | None,
          verbose: bool, log_file: str | None, equations: bool,
-         reconstruct: bool, api_key: str | None, cache_file: str | None):
+         reconstruct: bool, api_key: str | None, cache_file: str | None,
+         ocr: bool, max_pages: int | None, random_pages: int | None,
+         reconstruct_all_pages: bool = False):
     """pdf2md — Convert text-based PDFs into clean Markdown files.
 
     Extracts text from PDFs using PyMuPDF, detects headings from font metadata,
@@ -245,8 +335,9 @@ def main(input_path: str, output_dir: str, config_path: str | None,
     """
 
     _setup_logging(verbose, log_file)
-    load_dotenv() # Load from .env if present
+    load_dotenv()  # Load from .env if present
 
+    t_run_start = time.time()
     logger.info("pdf2md v%s", __version__)
     config = _load_config(config_path)
 
@@ -267,6 +358,11 @@ def main(input_path: str, output_dir: str, config_path: str | None,
         logger.error("No PDFs found. Exiting.")
         sys.exit(1)
 
+    if max_pages is not None:
+        config = {**config, "max_pages": max_pages}
+    if random_pages is not None:
+        config = {**config, "random_pages": random_pages}
+
     succeeded = 0
     failed = 0
 
@@ -275,7 +371,7 @@ def main(input_path: str, output_dir: str, config_path: str | None,
         if equations:
             ok = _convert_with_marker(pdf, Path(output_dir), config)
         else:
-            ok = _convert_single(pdf, Path(output_dir), config)
+            ok = _convert_single(pdf, Path(output_dir), config, force_ocr=ocr)
         if ok:
             succeeded += 1
         else:
@@ -283,6 +379,7 @@ def main(input_path: str, output_dir: str, config_path: str | None,
 
     # ── Equation Reconstruction via Gemini ──
     if reconstruct and succeeded > 0:
+        import re
         from pdf2md.equation_reconstructor import reconstruct_equations
 
         out_dir = Path(output_dir)
@@ -293,20 +390,35 @@ def main(input_path: str, output_dir: str, config_path: str | None,
             logger.info("━" * 60)
 
             md_text = md_file.read_text(encoding="utf-8")
-            
+            n_pages = len(re.findall(r"<!-- page: \d+ -->", md_text))
+
             # If no cache file given but reconstruct is requested, default to one in output dir
             use_cache = cache_file or str(out_dir / f"{md_file.stem}_eq_cache.json")
-            
-            reconstructed = reconstruct_equations(
-                md_text, 
-                api_key=api_key,
-                cache_file=use_cache
-            )
-            md_file.write_text(reconstructed, encoding="utf-8")
-            logger.info("✓ Updated %s with reconstructed equations", md_file.name)
+            logger.info("Reconstruction cache: %s (resume supported)", use_cache)
 
+            use_reconstruct_all = reconstruct_all_pages or config.get("reconstruct_all_pages", False)
+            if use_reconstruct_all:
+                logger.info("Reconstructing ALL pages (--reconstruct-all-pages / config)")
+            t_recon_start = time.time()
+            reconstructed = reconstruct_equations(
+                md_text,
+                api_key=api_key,
+                cache_file=use_cache,
+                reconstruct_all_pages=use_reconstruct_all,
+                output_file=str(md_file),
+            )
+            t_recon_elapsed = time.time() - t_recon_start
+            # Final write (redundant when output_file was used, but ensures completeness)
+            md_file.write_text(reconstructed, encoding="utf-8")
+            avg_recon = t_recon_elapsed / n_pages if n_pages else 0
+            logger.info(
+                "✓ Updated %s with reconstructed equations  |  %d pages  |  %.1fs  |  ~%.1fs/page (reconstruct)",
+                md_file.name, n_pages, t_recon_elapsed, avg_recon,
+            )
+
+    total_elapsed = time.time() - t_run_start
     logger.info("━" * 60)
-    logger.info("DONE — %d succeeded, %d failed, %d total", succeeded, failed, len(pdfs))
+    logger.info("DONE — %d succeeded, %d failed, %d total  |  total time %.1fs", succeeded, failed, len(pdfs), total_elapsed)
     logger.info("━" * 60)
 
     sys.exit(0 if succeeded > 0 else 1)
