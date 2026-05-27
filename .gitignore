@@ -22,6 +22,8 @@ env/
 # Output folders (all conversion outputs stay local only)
 output/
 output_*/
+test_runs/
+.pytest_cache/
 
 # Conversion caches
 *_cache.json

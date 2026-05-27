@@ -25,8 +25,11 @@ DEFAULT_STRIP_LINES: list[str] = [
 # Default regex substitutions for OCR math: (pattern, replacement)
 # Order matters: more specific first.
 DEFAULT_MATH_SUBSTITUTIONS: list[tuple[str, str]] = [
-    # Square root: ¥ often OCR'd for √
-    (r"¥", "√"),
+    # Square root: ¥ often OCR'd for √ (or \sqrt in LaTeX context)
+    (r"¥\s*\{([^}]+)\}", r"\\sqrt{\1}"),   # ¥{6} → \sqrt{6}
+    (r"¥\s*(\d+)", r"\\sqrt{\1}"),          # ¥6 → \sqrt{6}
+    (r"¥(?=[a-zA-Z(])", r"\\sqrt"),         # ¥x → \sqrtx (LLM will fix braces)
+    (r"¥", "√"),                             # bare ¥ → √ (fallback)
     # Powers: variable* or variable? often OCR'd for variable² (superscript 2)
     (r"([a-zA-Zα-ωΑ-Ω])\*(\s|$|[+\-),\]/=])", r"\1²\2"),
     (r"([a-zA-Zα-ωΑ-Ω])\?(\s|$|[+\-),\]/=])", r"\1²\2"),

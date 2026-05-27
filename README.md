@@ -141,3 +141,56 @@ Or use the helper script (same behaviour, wraps the CLI):
 python scripts/run_scale_conversion.py "path/to/book.pdf" "path/to/output_dir"
 python scripts/run_scale_conversion.py "path/to/book.pdf" "path/to/output_dir" --log conversion.log
 ```
+
+---
+
+## JEE Question Paper Pipeline
+
+The repo also includes a multi-stage pipeline for JEE Advanced PYQ PDFs:
+
+1. PDF → raw Markdown (this extractor)
+2. Section splitter (Physics / Chemistry / Math)
+3. Question extractor (structured JSON + LaTeX)
+4. Chapter/topic tagger (syllabus JSON)
+5. Organizer (one `.md` file per syllabus chapter)
+
+```bash
+# Process one paper
+papers2md -i "path/to/JEE_Adv_2024_1.pdf" -o "path/to/output/" --syllabus "path/to/syllabus_dir"
+
+# Dry run
+papers2md -i "path/to/paper.pdf" -o "path/to/output/" --syllabus "path/to/syllabus_dir" --dry-run -v
+```
+
+Syllabus JSONs expected: `JEE_Physics_Syllabus.json`, `JEE_Chemistry_Syllabus.json`, `JEE_Math_Syllabus.json`.
+
+---
+
+## BeOrigin workspace layout
+
+When used inside the BeOrigin vault, keep pipeline code in `Tech/` and project I/O separate:
+
+```
+Markdown conversion/
+  Tech/           ← this repo (pdf2md-stem)
+  Input/          ← PDFs, syllabus JSONs (e.g. Input/JEE/Chemistry/NCERT/)
+  Output/         ← final converted Markdown only
+```
+
+Run book/chapter conversions with `-o` pointing at `Output/...`. Keep caches, logs, and test runs under `Tech/test_runs/`.
+
+---
+
+## API providers
+
+The reconstructor auto-detects provider from key format:
+
+| Key prefix | Provider | Default model |
+|------------|----------|---------------|
+| `AIza` | Gemini | `gemini-flash-latest` |
+| `sk-proj-` / `sk-` | OpenAI | `gpt-4o-mini` |
+| `sk-cp-` | MiniMax | `MiniMax-M2.5` |
+| `hf_` | HuggingFace | `Qwen/Qwen2.5-72B-Instruct` |
+| (none) | Ollama | `qwen2.5-coder:7b` |
+
+If multiple keys are set in `.env`, Gemini is checked first, then OpenAI.

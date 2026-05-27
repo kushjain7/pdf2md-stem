@@ -26,6 +26,10 @@ logger = logging.getLogger("pdf2md.ocr")
 # Optional imports for OCR
 try:
     import pytesseract
+    # Allow overriding the Tesseract binary path via environment variable
+    _tess_cmd = os.environ.get("TESSERACT_CMD")
+    if _tess_cmd:
+        pytesseract.pytesseract.tesseract_cmd = _tess_cmd
 except ImportError:
     pytesseract = None  # type: ignore
 

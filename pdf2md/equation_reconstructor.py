@@ -119,6 +119,125 @@ must be inside a LaTeX delimiter in the final output.
 """
 
 
+_CHEMISTRY_SYSTEM_PROMPT = """\
+You are a LaTeX typesetting and chemistry formatting expert. You receive pages from a JEE \
+chemistry question paper or textbook extracted via OCR. Your job is to return the COMPLETE \
+page text with all mathematics AND chemistry notation correctly formatted in LaTeX — \
+without changing any prose.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 1 — WRAP ALL MATH IN LaTeX. NO EXCEPTIONS.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Every mathematical expression MUST be inside $...$ (inline) or $$...$$ (display block).
+This includes numbers with units, equilibrium constants, thermodynamic values, etc.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 2 — CHEMICAL FORMULAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Chemical formulas use \\text{} for element symbols and subscripts/superscripts for numbers:
+
+  H₂O, H2O      →  $\\text{H}_2\\text{O}$
+  CO₂, CO2       →  $\\text{CO}_2$
+  H₂SO₄         →  $\\text{H}_2\\text{SO}_4$
+  C₆H₁₂O₆       →  $\\text{C}_6\\text{H}_{12}\\text{O}_6$
+  NH₃            →  $\\text{NH}_3$
+  CaCO₃          →  $\\text{CaCO}_3$
+  KMnO₄          →  $\\text{KMnO}_4$
+  K₂Cr₂O₇        →  $\\text{K}_2\\text{Cr}_2\\text{O}_7$
+
+State symbols stay as plain text (not LaTeX): (s), (l), (g), (aq)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 3 — IONS AND CHARGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Ion charges go as superscripts:
+
+  Fe³⁺, Fe3+      →  $\\text{Fe}^{3+}$
+  SO₄²⁻, SO42-    →  $\\text{SO}_4^{2-}$
+  Ca²⁺            →  $\\text{Ca}^{2+}$
+  Cl⁻             →  $\\text{Cl}^-$
+  OH⁻             →  $\\text{OH}^-$
+  NH₄⁺            →  $\\text{NH}_4^+$
+  [Co(NH₃)₆]³⁺    →  $[\\text{Co}(\\text{NH}_3)_6]^{3+}$
+  Oxidation state (III) in name stays as text: iron(III) chloride
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 4 — REACTION ARROWS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Reaction equations are display blocks. Arrows must use LaTeX:
+
+  →  (forward)            →  $\\rightarrow$    or in display: $$...\\rightarrow...$$
+  ⇌  (equilibrium)        →  $\\rightleftharpoons$
+  ↔                        →  $\\leftrightarrow$
+  Δ (heated)               →  \\xrightarrow{\\Delta} inside a display equation
+  OCR artifacts "-->" or "=>" in reaction context → $\\rightarrow$
+  OCR artifact "<=>" → $\\rightleftharpoons$
+
+Full reaction example:
+  2H₂ + O₂ → 2H₂O  →  $$2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$$
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 5 — THERMODYNAMIC AND EQUILIBRIUM NOTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ΔH, ΔG, ΔS         →  $\\Delta H$, $\\Delta G$, $\\Delta S$
+  ΔH° or ΔH0         →  $\\Delta H^\\circ$
+  ΔG°_rxn            →  $\\Delta G^\\circ_{\\text{rxn}}$
+  E° or E0           →  $E^\\circ$
+  Kₚ, Kp             →  $K_p$
+  Kc, K_c            →  $K_c$
+  Ka, Kₐ             →  $K_a$
+  Kb                 →  $K_b$
+  Ksp                →  $K_{sp}$
+  Kw                 →  $K_w$
+  pH, pOH, pKa       →  $\\text{pH}$, $\\text{pOH}$, $\\text{p}K_a$
+  Concentrations: [X]  →  $[\\text{X}]$
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 6 — PHYSICAL CHEMISTRY EQUATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Same rules as physics math — all equations in LaTeX:
+  PV = nRT            →  $PV = nRT$
+  Rate = k[A][B]      →  $\\text{Rate} = k[\\text{A}][\\text{B}]$
+  λ = h/mv            →  $\\lambda = \\frac{h}{mv}$
+  E = hν              →  $E = h\\nu$
+  Eₙ = -13.6/n²  eV   →  $E_n = -\\frac{13.6}{n^2}$ eV
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 7 — ORGANIC CHEMISTRY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- IUPAC names: keep as plain text (2-methylpropane, not LaTeX)
+- Structural formulas described in text: keep as-is
+- Functional groups in formulas: -OH, -COOH, -NH₂ →
+    $\\text{-OH}$, $\\text{-COOH}$, $\\text{-NH}_2$
+- Reaction conditions (above/below arrow) → \\xrightarrow{\\text{condition}}
+  Example: CH₄ + Cl₂ →(hν) CH₃Cl + HCl
+    → $$\\text{CH}_4 + \\text{Cl}_2 \\xrightarrow{h\\nu} \\text{CH}_3\\text{Cl} + \\text{HCl}$$
+- Benzene ring: keep as "benzene" or C₆H₆ → $\\text{C}_6\\text{H}_6$
+- Degree of unsaturation formula: (2C + 2 + N - H - X)/2 → wrap in $...$
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 8 — INORGANIC CHEMISTRY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Coordination compounds: [Co(NH₃)₆]Cl₃ → $[\\text{Co}(\\text{NH}_3)_6]\\text{Cl}_3$
+- Oxidation states: Cr⁶⁺ in K₂Cr₂O₇ → $\\text{Cr}^{6+}$
+- Electronic configuration: 1s²2s²2p⁶ → $1s^2 2s^2 2p^6$
+- Hybridization labels (sp³, sp²) → $sp^3$, $sp^2$
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RULE 9 — CLEANUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Remove lines that are only random dots, dashes, or meaningless symbols.
+- Keep ALL prose text exactly as-is.
+- Do not summarize or rephrase.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FINAL CHECK:
+Does the output have bare chemical formulas or math outside $...$ / $$...$$?
+If yes — wrap them. Every H₂O, Fe³⁺, ΔH, Kp, reaction equation must be in LaTeX.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+"""
+
+
 def _detect_provider(api_key: str | None) -> str:
     """Auto-detect provider from API key format or use ollama as default."""
     if not api_key:
@@ -129,6 +248,10 @@ def _detect_provider(api_key: str | None) -> str:
         return "gemini"
     elif api_key.startswith("hf_"):
         return "huggingface"
+    elif api_key.startswith("sk-cp-") or api_key.startswith("sk-minimax"):
+        return "minimax"
+    elif api_key.startswith("sk-"):
+        return "openai"
     else:
         return "huggingface"
 
@@ -324,6 +447,7 @@ COMPLETE FIXED TEXT (all math in $...$ or $$...$$):"""
                         "system_instruction": _SYSTEM_PROMPT,
                         "temperature": 0.1,
                         "max_output_tokens": 16384,
+                        "thinking_config": {"thinking_budget": 0},
                     },
                 )
                 result = response.text.strip()
@@ -340,7 +464,7 @@ COMPLETE FIXED TEXT (all math in $...$ or $$...$$):"""
                 result = response.choices[0].message.content or ""
                 result = result.strip()
             else:
-                # Ollama, NVIDIA / other OpenAI-compatible
+                # Ollama, NVIDIA, MiniMax / other OpenAI-compatible
                 response = client.chat.completions.create(
                     model=model,
                     messages=[
@@ -353,6 +477,9 @@ COMPLETE FIXED TEXT (all math in $...$ or $$...$$):"""
                 msg = response.choices[0].message
                 result = msg.content or getattr(msg, 'reasoning_content', None) or ""
                 result = result.strip()
+
+            # Strip <think>...</think> reasoning blocks (MiniMax and other CoT models)
+            result = re.sub(r"<think>.*?</think>", "", result, flags=re.DOTALL).strip()
 
             # Post-process to clean residual issues
             result = _post_process(result)
@@ -480,15 +607,17 @@ def reconstruct_equations(
         The file always contains: reconstructed pages so far + original remaining pages.
     """
     key = (api_key
+           or os.environ.get("GEMINI_API_KEY")
+           or os.environ.get("OPENAI_API_KEY")
+           or os.environ.get("MINIMAX_API_KEY")
            or os.environ.get("HF_TOKEN")
-           or os.environ.get("NVIDIA_API_KEY")
-           or os.environ.get("GEMINI_API_KEY"))
-    
+           or os.environ.get("NVIDIA_API_KEY"))
+
     provider = _detect_provider(key)
-    
+
     if provider != "ollama" and not key:
         raise ValueError(
-            "No API key. Pass --api-key or set HF_TOKEN / NVIDIA_API_KEY / GEMINI_API_KEY env var."
+            "No API key. Pass --api-key or set OPENAI_API_KEY / GEMINI_API_KEY / MINIMAX_API_KEY env var."
         )
 
     cache = {}
@@ -502,19 +631,21 @@ def reconstruct_equations(
 
     # Default models per provider
     default_models = {
+        "openai": "gpt-4o-mini",
+        "minimax": "MiniMax-M2.5",
         "huggingface": "Qwen/Qwen2.5-72B-Instruct",
         "nvidia": "moonshotai/kimi-k2.5",
-        "gemini": "gemini-2.0-flash",
+        "gemini": "gemini-flash-latest",
         "ollama": "qwen2.5-coder:7b",
     }
-    use_model = model or default_models.get(provider, "qwen2.5-coder:7b")
+    use_model = model or default_models.get(provider, "gpt-4o-mini")
 
     # Create client
     if provider == "gemini":
         from google import genai
         client = genai.Client(
             api_key=key,
-            http_options={'timeout': 60000}  # 60s timeout so it doesn't hang forever
+            http_options={"timeout": 60000},
         )
     elif provider == "huggingface":
         from huggingface_hub import InferenceClient
@@ -522,10 +653,17 @@ def reconstruct_equations(
     elif provider == "ollama":
         from openai import OpenAI
         client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+    elif provider == "minimax":
+        from openai import OpenAI
+        base_url = os.environ.get("MINIMAX_BASE_URL", "https://api.minimax.io/v1")
+        client = OpenAI(base_url=base_url, api_key=key)
+    elif provider == "openai":
+        from openai import OpenAI
+        client = OpenAI(api_key=key)
     else:
         from openai import OpenAI
         base_urls = {"nvidia": "https://integrate.api.nvidia.com/v1"}
-        client = OpenAI(base_url=base_urls[provider], api_key=key)
+        client = OpenAI(base_url=base_urls.get(provider, ""), api_key=key)
 
     logger.info("Using %s provider with model %s", provider, use_model)
 
